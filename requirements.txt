@@ -1,0 +1,5 @@
+pyyaml
+matplotlib
+opencv-python
+numpy
+Pillow

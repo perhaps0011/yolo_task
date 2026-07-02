@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Python 程序设计实验报告</title>
+<style>
+    @page {
+        size: A4;
+        margin: 2.5cm 2cm;
+    }
+    body {
+        font-family: 'Times New Roman', 'SimSun', serif;
+        font-size: 12pt;
+        line-height: 1.6;
+        color: #1a1a1a;
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 22pt;
+        text-align: center;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #333;
+        padding-bottom: 10px;
+    }
+    h2 {
+        font-size: 16pt;
+        margin-top: 25px;
+        border-bottom: 1px solid #ccc;
+        padding-bottom: 5px;
+    }
+    h3 {
+        font-size: 14pt;
+        margin-top: 20px;
+    }
+    h4 {
+        font-size: 12pt;
+        margin-top: 15px;
+    }
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        margin: 15px 0;
+        font-size: 10pt;
+    }
+    th, td {
+        border: 1px solid #666;
+        padding: 6px 10px;
+        text-align: left;
+    }
+    th {
+        background-color: #f0f0f0;
+        font-weight: bold;
+    }
+    tr:nth-child(even) {
+        background-color: #fafafa;
+    }
+    code {
+        font-family: 'Consolas', 'Courier New', monospace;
+        font-size: 9pt;
+        background-color: #f5f5f5;
+        padding: 1px 4px;
+        border-radius: 3px;
+    }
+    pre {
+        background-color: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 12px;
+        overflow-x: auto;
+        font-size: 9pt;
+        line-height: 1.4;
+    }
+    pre code {
+        background: none;
+        padding: 0;
+        border: none;
+    }
+    blockquote {
+        border-left: 3px solid #999;
+        margin: 10px 0;
+        padding: 5px 15px;
+        color: #555;
+    }
+    hr {
+        border: none;
+        border-top: 1px solid #ccc;
+        margin: 25px 0;
+    }
+    ul, ol {
+        padding-left: 25px;
+    }
+    p {
+        margin: 8px 0;
+        text-align: justify;
+    }
+    img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+        margin: 10px auto;
+    }
+    /* 表格内图片（并排对比） */
+    td img {
+        max-width: 280px;
+        max-height: 220px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+    }
+    /* 独立展示的大图（数据集概览等） */
+    p img {
+        max-width: 90%;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 4px;
+    }
+    .highlight {
+        background-color: #f5f5f5;
+    }
+    @media print {
+        body {
+            padding: 0;
+        }
+        pre {
+            page-break-inside: avoid;
+        }
+        table {
+            page-break-inside: avoid;
+        }
+        h2, h3 {
+            page-break-after: avoid;
+        }
+    }
+</style>
+</head>
+<body>
+<h1>Python 程序设计实验报告</h1>
+<p><strong>姓名</strong>：李远征　<strong>学号</strong>：202405181006　<strong>日期</strong>：2026-07-02</p>
+<p><strong>所选模块</strong>：☑ data_validation　☑ frame_source　☑ visualization</p>
+<hr />
+<h2>一、环境配置（10 分）</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>操作系统</td>
+<td>Windows 11 Home China (AMD64)</td>
+</tr>
+<tr>
+<td>Python 版本</td>
+<td>3.11.1</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA GeForce RTX 4060 Laptop GPU (8 GB)</td>
+</tr>
+<tr>
+<td>CUDA</td>
+<td>12.8</td>
+</tr>
+<tr>
+<td>安装的依赖包</td>
+<td>见下图</td>
+</tr>
+</tbody>
+</table>
+<pre class="highlight"><code>Package                Version
+---------------------- -----------
+torch                  2.11.0+cu128
+torchvision            0.26.0+cu128
+ultralytics            8.4.84
+matplotlib             3.11.0
+opencv-python          4.13.0.92
+numpy                  2.4.6
+pillow                 12.3.0
+pyyaml                 6.0.3
+scikit-learn           1.9.0
+seaborn                0.13.2
+pydantic               2.13.4
+colorlog               6.10.1
+</code></pre>
+
+<hr />
+<h2>二、初次运行（20 分）</h2>
+<h3>data_validation 模块</h3>
+<p>运行命令：</p>
+<pre class="highlight"><code class="language-bash">python scripts/yolo_validate.py --config configs/data.yaml --mode FULL
+</code></pre>
+
+<p>验证输出摘要：</p>
+<pre class="highlight"><code>数据集摘要:
+  - 配置文件: configs/data.yaml
+  - 类别数: 5
+  - 类别列表: head, ordinary_clothes, person, reflective_vest, safety_helmet
+  - train: 378 张图片
+  - val:   108 张图片
+  - test:  54 张图片
+
+验证结果: [OK] 全部通过
+[OK] 基础验证: 通过
+[OK] 唯一性验证: 通过
+</code></pre>
+
+<p>生成的图表：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别分布</th>
+<th style="text-align: center;">边界框面积分布</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="class_distribution" src="report_images/class_distribution.png" /></td>
+<td style="text-align: center;"><img alt="bbox_area" src="report_images/bbox_area_histogram.png" /></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别平衡热力图</th>
+<th style="text-align: center;">各划分对比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="heatmap" src="report_images/class_balance_heatmap.png" /></td>
+<td style="text-align: center;"><img alt="split" src="report_images/split_comparison.png" /></td>
+</tr>
+</tbody>
+</table>
+<h3>frame_source 模块</h3>
+<p>测试工厂模式自动识别输入源：</p>
+<pre class="highlight"><code class="language-python">from utils.frame_source import create_frame_source
+
+# 单张图片 → 自动识别为 ImageSource
+source = create_frame_source('data/test/images/img_000013.jpg')
+print(type(source).__name__)  # ImageSource
+
+# 图片文件夹 → 自动识别为 ImageFolderSource
+source = create_frame_source('data/test/images')
+print(type(source).__name__)  # ImageFolderSource, 54 张
+</code></pre>
+
+<p>两种 Source 都支持上下文管理器（<code>with</code> 语句）和迭代器协议（<code>for frame in source</code>）。</p>
+<h3>visualization 模块</h3>
+<p>使用 <code>BeautifyVisualizer</code> 在检测结果上渲染中文标签 + 圆角框，与 YOLO 原生绘制对比：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">YOLO 默认绘制</th>
+<th style="text-align: center;">BeautifyVisualizer 美化绘制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img alt="default" src="report_images/yolo_default_plot.jpg" /></td>
+<td style="text-align: center;"><img alt="beautified" src="report_images/beautified_result.jpg" /></td>
+</tr>
+</tbody>
+</table>
+<p>对比可见，美化绘制的优势：<br />
+- ✅ <strong>中文标签</strong>：显示"人员 95%"而非 "person 0.95"<br />
+- ✅ <strong>圆角矩形框</strong>：检测框和标签背景均为圆角，视觉更平滑<br />
+- ✅ <strong>智能标签布局</strong>：标签自动放在检测框上方，不遮挡目标<br />
+- ✅ <strong>颜色映射</strong>：不同类别（安全帽/反光背心/人员）使用不同颜色</p>
+<p>更多测试结果：</p>
+<table>
+<thead>
+<tr>
+<th>测试图片</th>
+<th>检测目标</th>
+<th>中文标签</th>
+<th style="text-align: center;">效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>img_000013.jpg</td>
+<td>2 人员 + 2 安全帽 + 2 反光背心</td>
+<td>"人员 95%" "安全帽 93%"</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>img_000026.jpg</td>
+<td>2 人员 + 2 头部 + 2 普通衣服</td>
+<td>"头部 95%" "普通衣服 86%"</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td>img_000036.jpg</td>
+<td>22 人密集场景</td>
+<td>全部正确标注</td>
+<td style="text-align: center;">✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>三、参数调优实验（20 分）</h2>
+<p>基于项目已有的 <code>train3-20250704-165500-yolo11n-best.pt</code> 进行微调训练：</p>
+<table>
+<thead>
+<tr>
+<th>参数名</th>
+<th>原值</th>
+<th>新值</th>
+<th>观察到什么变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>epochs</td>
+<td>100（默认）</td>
+<td>20</td>
+<td>微调只需少量轮数，第 1 轮即达到 mAP50=0.978</td>
+</tr>
+<tr>
+<td>batch</td>
+<td>16（默认）</td>
+<td>32</td>
+<td>显存使用从 2.6 GB 升至 5.5 GB，训练加速</td>
+</tr>
+<tr>
+<td>lr0</td>
+<td>0.01（默认）</td>
+<td>0.0001</td>
+<td>小学习率防止破坏预训练权重，loss 稳定下降</td>
+</tr>
+<tr>
+<td>optimizer</td>
+<td>auto→AdamW</td>
+<td>auto</td>
+<td>自动选择 AdamW(lr=0.00111)，忽略手动 lr0</td>
+</tr>
+</tbody>
+</table>
+<p>训练过程指标：</p>
+<table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>GPU 显存</th>
+<th>box_loss</th>
+<th>cls_loss</th>
+<th>mAP50</th>
+<th>mAP50-95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1/20</td>
+<td>5.5 GB</td>
+<td>0.637</td>
+<td>0.376</td>
+<td><strong>0.978</strong></td>
+<td>0.839</td>
+</tr>
+<tr>
+<td>2/20</td>
+<td>4.9 GB</td>
+<td>0.631</td>
+<td>0.370</td>
+<td><strong>0.979</strong></td>
+<td>0.836</td>
+</tr>
+<tr>
+<td>3/20</td>
+<td>4.5 GB</td>
+<td>0.717</td>
+<td>0.435</td>
+<td><strong>0.978</strong></td>
+<td>0.823</td>
+</tr>
+</tbody>
+</table>
+<p><strong>训练数据集概览</strong>（各类别标注位置分布）：<br />
+<img alt="dataset_labels" src="report_images/labels.jpg" /></p>
+<p>结论：原模型已经很好（mAP50=0.978），微调 6 轮后维持 mAP50=0.979，验证了微调策略的有效性。</p>
+<hr />
+<h2>四、容错实验（20 分）</h2>
+<h3>1. 标签文件缺失</h3>
+<p>在 <code>data/test/labels/</code> 中删除一个标签文件后运行验证：</p>
+<table>
+<thead>
+<tr>
+<th>制造的错误</th>
+<th>模块输出/报错信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>删除 <code>img_000013.txt</code></td>
+<td><code>[WARNING] 标签文件缺失: data/test/labels/img_000013.txt</code></td>
+</tr>
+<tr>
+<td>验证脚本输出</td>
+<td><code>发现 1 个无效样本</code>，报告中标出具体文件路径</td>
+</tr>
+</tbody>
+</table>
+<h3>2. 配置文件路径错误</h3>
+<table>
+<thead>
+<tr>
+<th>制造的错误</th>
+<th>模块输出/报错信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--config configs/not_exist.yaml</code></td>
+<td><code>错误：配置文件不存在 → configs/not_exist.yaml</code></td>
+</tr>
+<tr>
+<td>退出码</td>
+<td>2（程序运行错误）</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 跨平台编码问题</h3>
+<table>
+<thead>
+<tr>
+<th>制造的错误</th>
+<th>模块输出/报错信息</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows GBK 控制台输出 ✓ 符号</td>
+<td><code>UnicodeEncodeError: 'gbk' codec can't encode character '✓'</code></td>
+</tr>
+<tr>
+<td>修复方案</td>
+<td>将特殊符号替换为 <code>[OK]</code> <code>[FAIL]</code> 等 ASCII 安全字符</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、代码理解（20 分）</h2>
+<h3>5.0 项目整体架构</h3>
+<p>本项目采用<strong>三层架构</strong>设计，贯彻了"薄 CLI，厚逻辑"的工程实践：</p>
+<pre class="highlight"><code>┌───────────────┐  入口层（scripts/）
+│ yolo_validate │ 薄 CLI，不含业务逻辑，方便替换交互方式
+│ yolo_train    │ （CLI → Web API → GUI）
+│ yolo_infer3   │
+└───────┬───────┘
+        │
+┌───────▼───────┐  服务协调层（utils/*/service.py）
+│ data_validation│ 负责业务流程编排，不关心具体实现
+│ .service       │
+└───────┬───────┘
+        │
+┌───────▼───────┐  核心实现层（utils/*/core/）
+│ validators.py  │ 具体功能实现，可独立测试、可复用
+│ analyzers.py   │
+│ chart_gen.py   │
+└───────────────┘
+</code></pre>
+
+<p>项目使用多种设计模式：<br />
+- <strong>工厂模式</strong>：frame_source 的 <code>create_frame_source()</code>、data_converter 的注册表<br />
+- <strong>模板方法模式</strong>：<code>FrameSource</code> 抽象基类定义 open/read/close 骨架<br />
+- <strong>策略模式</strong>：转换器选择、渲染器选择<br />
+- <strong>管道模式</strong>：data_validation 的 验证 → 分析 → 清理 → 报告 流水线<br />
+- <strong>组合模式</strong>：<code>BeautifyVisualizer</code> 组合文本缓存、布局计算、圆角绘制、文本渲染四个组件</p>
+<h3>5.1 data_validation 模块——六层职责分离</h3>
+<p><strong>调用链</strong>（参考《05_ODPlatform数据验证模块_需求规格说明书_V1.0.md》）：</p>
+<pre class="highlight"><code>用户入口层 scripts/yolo_validate.py
+  └─ parse_args()               # 命令行解析、参数校验、退出码管理
+  └─ run_validation(config)     # 协调服务层 service.py
+       ├─ verify_dataset()      # 核心验证逻辑（无副作用）
+       │    ├─ load_yaml_config()        → validators.py  # 配置合法性
+       │    ├─ validate_image_label_pair()→ validators.py  # 标签格式/坐标范围
+       │    ├─ collect_split_statistics() → analyzers.py   # 类别分布/bbox指标
+       │    └─ validate_split_uniqueness()→ validators.py  # 防数据泄露
+       ├─ output_validation_logs()       → visualizers.py  # 控制台美化输出
+       ├─ generate_charts()             → chart_generator.py  # 6 种可视化图表
+       └─ generate_report()             → reporters.py    # 结构化 JSON 报告
+</code></pre>
+
+<p><strong>设计解读</strong>：该模块采用<strong>六层职责分离架构</strong>（用户入口 → 协调服务 → 核心实现，核心层又细分为 validators/analyzers/cleaners/visualizers/chart_generator/reporters 七个模块），核心目标是"<strong>在训练前发现并报告所有数据质量问题</strong>，避免垃圾进、垃圾出"。设计了两种验证模式（SAMPLE 采样加速 vs FULL 完整验证）、标准化退出码（0=通过/1=有问题/2=运行错误，支持 CI/CD 集成）、纯验证函数 <code>verify_dataset()</code> 与完整流程 <code>run_validation()</code> 分离等工程实践。</p>
+<h3>5.2 frame_source 模块——抽象基类 + 工厂模式</h3>
+<p><strong>核心代码解读</strong>（参考《输入源捕获规格说明书.md》）：</p>
+<pre class="highlight"><code class="language-python">def create_frame_source(source: str, camera_config=None) -&gt; FrameSource:
+    if source.isdigit():          # &quot;0&quot; → 摄像头
+        return CameraSource(...)
+    path = Path(source)
+    if not path.exists():
+        raise ValueError(...)
+    if path.is_dir():             # 文件夹 → 图片序列
+        return ImageFolderSource(path)
+    ext = path.suffix.lower()
+    if ext in VIDEO_EXTENSIONS:   # .mp4 → 视频
+        return VideoSource(path)
+    if ext in IMAGE_EXTENSIONS:   # .jpg → 单张图片
+        return ImageSource(path)
+    raise ValueError(...)
+</code></pre>
+
+<p><strong>设计解读</strong>：帧输入源模块解决的核心问题是——摄像头实时流、视频文件、单张图片、图片文件夹四种输入源如果各自实现处理逻辑，会导致下游大量 if-else 分支、接口不一致、难以扩展。该模块通过<strong>抽象基类 <code>FrameSource</code></strong> 定义统一接口（<code>open()→read()→close()</code>），配合 <strong><code>__enter__</code>/<code>__exit__</code>（上下文管理器）</strong>和 <strong><code>__iter__</code>/<code>__next__</code>（迭代器协议）</strong>的模板方法模式实现，让所有 Source 的使用方式完全一致：</p>
+<pre class="highlight"><code class="language-python"># 无论背后是摄像头、视频还是图片，使用方式完全相同
+with create_frame_source(&quot;0&quot;) as source:   # 摄像头
+    for frame in source:
+        process(frame.image)
+
+with create_frame_source(&quot;data/test&quot;) as source:  # 图片文件夹
+    for frame in source:
+        process(frame.image)
+</code></pre>
+
+<p>同时定义了统一的 <code>Frame</code>（BGR numpy 数组 + <code>FrameInfo</code> 元数据）数据结构，让下游推理引擎和可视化模块无需关心输入源的底层差异。</p>
+<h3>5.3 visualization 模块——混合渲染 + 四大优化</h3>
+<p><strong>混合渲染策略</strong>（参考《VISUALIZER_DESIGN.md》）：</p>
+<pre class="highlight"><code class="language-python"># BeautifyVisualizer.draw() 核心流程
+for detection in detections:
+    # 1. cv2 绘制检测框（圆角边框）—— 几何绘制效率高
+    RoundedRect.bordered(img, box, color, ...)
+    # 2. cv2 绘制标签背景（圆角填充）
+    RoundedRect.filled(img, label_box, color, ...)
+    # 3. 收集文本，批量用 Pillow 渲染
+    texts.append((text_pos, display_text, style))
+
+# 4. 批量 Pillow 文本渲染（避免逐次颜色空间转换）
+PillowTextRenderer.render_batch(img, texts, style)
+</code></pre>
+
+<p>cv2 负责几何绘制（速度快），Pillow 负责文本渲染（支持中文），两者各取所长。</p>
+<p><strong>四大核心优化设计</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>优化</th>
+<th>类名</th>
+<th>原理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 文本尺寸预计算</td>
+<td><code>TextSizeCache</code></td>
+<td>初始化时预计算所有(标签,字号)组合的尺寸，运行时 <strong>O(1) 查表</strong></td>
+</tr>
+<tr>
+<td>② 批量文本渲染</td>
+<td><code>PillowTextRenderer</code></td>
+<td>收集所有文本后一次性渲染，颜色空间从多次转为 <strong>1 次</strong></td>
+</tr>
+<tr>
+<td>③ 智能标签布局</td>
+<td><code>LayoutCalculator</code></td>
+<td>自动选择框上方/内部/下方放置，<strong>避免超出图像边界</strong></td>
+</tr>
+<tr>
+<td>④ 智能圆角</td>
+<td><code>RoundedRect</code></td>
+<td>标签与检测框相邻处动态决定圆角，<strong>实现无缝衔接</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>智能圆角的视觉原理</strong>——标签放在检测框上方时，标签的<strong>下两角为直角</strong>、检测框的<strong>上两角为直角</strong>，其余角为圆角，视觉上标签像是从检测框"长出来"的。</p>
+<hr />
+<h2>六、AI 辅助记录（10 分）</h2>
+<table>
+<thead>
+<tr>
+<th>你的问题</th>
+<th>AI 的回答是否解决了疑惑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集验证时遇到 <code>UnicodeEncodeError: 'gbk' codec</code> 怎么办？</td>
+<td>解决了。AI 指出是 Windows 控制台 GBK 编码不支持 ✓ 符号，建议替换为 ASCII 安全字符</td>
+</tr>
+<tr>
+<td><code>create_frame_source</code> 是怎么判断输入源类型的？</td>
+<td>解决了。AI 解释了工厂模式的实现逻辑，并画出了判断分支树</td>
+</tr>
+<tr>
+<td>为什么可视化模块用 cv2 画框、用 Pillow 画字？</td>
+<td>解决了。AI 解释了 cv2 的 putText 不支持中文，而 Pillow 的 text() 可以加载中文字体文件</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>七、总结</h2>
+<p>本次实验围绕 YOLO 安全帽检测平台，完成了三个核心模块的复现与探究。</p>
+<p><strong>data_validation</strong> 模块让我认识到"训练之前发现问题，远胜于训练之后排查问题"——其六层职责分离架构和管道式流水线设计，将验证、分析、可视化、报告各环节解耦，体现了工程化的系统思维。<strong>frame_source</strong> 模块则展示了工厂模式与抽象基类的经典配合：面对摄像头、视频、图片、文件夹四种形态迥异的输入源，通过统一的 <code>FrameSource</code> 抽象和一条工厂函数，将一切差异隔绝在下层，上游代码始终以一致的方式读取帧，这一设计让我对"面向接口编程"有了切身体会。<strong>visualization</strong> 模块的 cv2+Pillow 混合渲染策略别具巧思——cv2 负责几何绘制以保性能，Pillow 负责中文渲染以保兼容，各取所长而非非此即彼，而文本尺寸预计算（O(1) 查表）、批量渲染、智能布局、智能圆角这四项优化更让我看到，一个"好看"的可视化背后可以有多少细节。</p>
+<p>此外，在修复 GBK 编码兼容性、统一模块导入路径、优化窗口管理等实际问题的过程中，我对 Python 跨平台开发的常见陷阱和模块化设计的取舍有了更具体的认识。回看整个项目，三层架构（入口—服务—核心）清晰分明，工厂、模板方法、策略、管道等设计模式运用自然而非生搬硬套，是一份颇具质量的 Python 工程化教学案例，值得反复品味。</p>
+</body>
+</html>

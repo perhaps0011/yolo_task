@@ -1,0 +1,259 @@
+{
+  "meta": {
+    "run_id": "20260702_134822",
+    "timestamp": "2026-07-02T13:48:22.406692",
+    "operator": "perhaps",
+    "machine": "perhaps",
+    "platform": "Windows 10",
+    "python_version": "3.11.1",
+    "tool_version": "1.0.0"
+  },
+  "config": {
+    "yaml_path": "configs\\data.yaml",
+    "mode": "FULL",
+    "task_type": "detection",
+    "sample_ratio": 0.1,
+    "min_samples": 20,
+    "output_charts": true,
+    "delete_invalid": false
+  },
+  "dataset_info": {
+    "nc": 5,
+    "classes": [
+      "head",
+      "ordinary_clothes",
+      "person",
+      "reflective_vest",
+      "safety_helmet"
+    ],
+    "splits": {
+      "train": {
+        "path": "D:\\code\\yolo_lab\\python_task\\data\\train\\images",
+        "count": 378,
+        "verified_count": 378
+      },
+      "val": {
+        "path": "D:\\code\\yolo_lab\\python_task\\data\\val\\images",
+        "count": 108,
+        "verified_count": 108
+      },
+      "test": {
+        "path": "D:\\code\\yolo_lab\\python_task\\data\\test\\images",
+        "count": 54,
+        "verified_count": 54
+      }
+    }
+  },
+  "validation_result": {
+    "overall_passed": true,
+    "basic_validation": {
+      "passed": true,
+      "invalid_count": 0,
+      "invalid_samples": []
+    },
+    "uniqueness_validation": {
+      "passed": true,
+      "duplicates": {}
+    }
+  },
+  "statistics": {
+    "train": {
+      "total_images": 378,
+      "total_instances": 4669,
+      "class_distribution": {
+        "safety_helmet": {
+          "class_id": 4,
+          "instance_count": 845,
+          "image_count": 243,
+          "avg_bbox_area": 0.01099,
+          "avg_aspect_ratio": 0.6743,
+          "min_bbox_area": 6.9e-05,
+          "max_bbox_area": 0.667061,
+          "min_aspect_ratio": 0.2165,
+          "max_aspect_ratio": 1.887
+        },
+        "head": {
+          "class_id": 0,
+          "instance_count": 851,
+          "image_count": 183,
+          "avg_bbox_area": 0.009106,
+          "avg_aspect_ratio": 0.74,
+          "min_bbox_area": 6.2e-05,
+          "max_bbox_area": 0.08364,
+          "min_aspect_ratio": 0.2949,
+          "max_aspect_ratio": 1.8331
+        },
+        "ordinary_clothes": {
+          "class_id": 1,
+          "instance_count": 778,
+          "image_count": 186,
+          "avg_bbox_area": 0.031823,
+          "avg_aspect_ratio": 0.6849,
+          "min_bbox_area": 0.000245,
+          "max_bbox_area": 0.269948,
+          "min_aspect_ratio": 0.2097,
+          "max_aspect_ratio": 1.496
+        },
+        "person": {
+          "class_id": 2,
+          "instance_count": 1481,
+          "image_count": 377,
+          "avg_bbox_area": 0.100354,
+          "avg_aspect_ratio": 0.3392,
+          "min_bbox_area": 0.000537,
+          "max_bbox_area": 0.822479,
+          "min_aspect_ratio": 0.1061,
+          "max_aspect_ratio": 2.3397
+        },
+        "reflective_vest": {
+          "class_id": 3,
+          "instance_count": 714,
+          "image_count": 243,
+          "avg_bbox_area": 0.043459,
+          "avg_aspect_ratio": 0.5713,
+          "min_bbox_area": 0.000149,
+          "max_bbox_area": 0.478835,
+          "min_aspect_ratio": 0.1554,
+          "max_aspect_ratio": 1.6953
+        }
+      }
+    },
+    "val": {
+      "total_images": 108,
+      "total_instances": 1226,
+      "class_distribution": {
+        "safety_helmet": {
+          "class_id": 4,
+          "instance_count": 270,
+          "image_count": 75,
+          "avg_bbox_area": 0.009054,
+          "avg_aspect_ratio": 0.6482,
+          "min_bbox_area": 7.8e-05,
+          "max_bbox_area": 0.128835,
+          "min_aspect_ratio": 0.2085,
+          "max_aspect_ratio": 1.5705
+        },
+        "reflective_vest": {
+          "class_id": 3,
+          "instance_count": 237,
+          "image_count": 75,
+          "avg_bbox_area": 0.038214,
+          "avg_aspect_ratio": 0.5574,
+          "min_bbox_area": 0.000339,
+          "max_bbox_area": 0.563074,
+          "min_aspect_ratio": 0.1597,
+          "max_aspect_ratio": 2.2982
+        },
+        "person": {
+          "class_id": 2,
+          "instance_count": 399,
+          "image_count": 107,
+          "avg_bbox_area": 0.100054,
+          "avg_aspect_ratio": 0.3628,
+          "min_bbox_area": 0.001019,
+          "max_bbox_area": 0.922819,
+          "min_aspect_ratio": 0.1037,
+          "max_aspect_ratio": 1.3519
+        },
+        "ordinary_clothes": {
+          "class_id": 1,
+          "instance_count": 155,
+          "image_count": 44,
+          "avg_bbox_area": 0.037785,
+          "avg_aspect_ratio": 0.7124,
+          "min_bbox_area": 0.000197,
+          "max_bbox_area": 0.30127,
+          "min_aspect_ratio": 0.2109,
+          "max_aspect_ratio": 1.5686
+        },
+        "head": {
+          "class_id": 0,
+          "instance_count": 165,
+          "image_count": 39,
+          "avg_bbox_area": 0.01073,
+          "avg_aspect_ratio": 0.7351,
+          "min_bbox_area": 0.000433,
+          "max_bbox_area": 0.085973,
+          "min_aspect_ratio": 0.4289,
+          "max_aspect_ratio": 1.3889
+        }
+      }
+    },
+    "test": {
+      "total_images": 54,
+      "total_instances": 754,
+      "class_distribution": {
+        "safety_helmet": {
+          "class_id": 4,
+          "instance_count": 167,
+          "image_count": 39,
+          "avg_bbox_area": 0.009852,
+          "avg_aspect_ratio": 0.6949,
+          "min_bbox_area": 6.4e-05,
+          "max_bbox_area": 0.08944,
+          "min_aspect_ratio": 0.2995,
+          "max_aspect_ratio": 1.4739
+        },
+        "reflective_vest": {
+          "class_id": 3,
+          "instance_count": 111,
+          "image_count": 34,
+          "avg_bbox_area": 0.045504,
+          "avg_aspect_ratio": 0.5207,
+          "min_bbox_area": 0.000231,
+          "max_bbox_area": 0.37884,
+          "min_aspect_ratio": 0.1989,
+          "max_aspect_ratio": 1.1771
+        },
+        "person": {
+          "class_id": 2,
+          "instance_count": 235,
+          "image_count": 54,
+          "avg_bbox_area": 0.090169,
+          "avg_aspect_ratio": 0.3492,
+          "min_bbox_area": 0.000753,
+          "max_bbox_area": 0.895478,
+          "min_aspect_ratio": 0.1403,
+          "max_aspect_ratio": 3.3663
+        },
+        "head": {
+          "class_id": 0,
+          "instance_count": 113,
+          "image_count": 19,
+          "avg_bbox_area": 0.006937,
+          "avg_aspect_ratio": 0.7963,
+          "min_bbox_area": 0.00026,
+          "max_bbox_area": 0.061009,
+          "min_aspect_ratio": 0.4267,
+          "max_aspect_ratio": 1.3326
+        },
+        "ordinary_clothes": {
+          "class_id": 1,
+          "instance_count": 128,
+          "image_count": 24,
+          "avg_bbox_area": 0.027876,
+          "avg_aspect_ratio": 0.7935,
+          "min_bbox_area": 0.001127,
+          "max_bbox_area": 0.224469,
+          "min_aspect_ratio": 0.2951,
+          "max_aspect_ratio": 2.3321
+        }
+      }
+    }
+  },
+  "actions": {
+    "deleted_files": {
+      "images": 0,
+      "labels": 0
+    },
+    "generated_charts": [
+      "class_distribution.png",
+      "bbox_area_histogram.png",
+      "aspect_ratio_histogram.png",
+      "split_comparison.png",
+      "class_balance_heatmap.png",
+      "class_count_comparison.png"
+    ]
+  },
+  "duration_seconds": 0.3568706512451172
+}

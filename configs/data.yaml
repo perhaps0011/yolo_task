@@ -1,0 +1,6 @@
+path: D:\code\yolo_lab\python_task\data
+train: D:\code\yolo_lab\python_task\data\train\images
+val: D:\code\yolo_lab\python_task\data\val\images
+test: D:\code\yolo_lab\python_task\data\test\images
+nc: 5
+names: [head, ordinary_clothes, person, reflective_vest, safety_helmet]
